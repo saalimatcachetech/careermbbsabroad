@@ -24,21 +24,26 @@ Or run: `./deploy.sh`
 
 ## GitHub backup
 
-Primary hosting is Netlify. Source code is backed up to GitHub:
+Primary hosting is **Netlify**. Use GitHub as a code backup.
 
-**https://github.com/saalimatcachetech/careermbbsabroad**
+### One-time setup (30 seconds)
 
-### Push updates to GitHub
-
-```bash
-./backup-to-github.sh
-```
-
-First time only — authorize GitHub CLI:
+1. Open: https://github.com/login/device
+2. Sign in as **saalimatcachetech**
+3. Enter the code shown when you run:
 
 ```bash
 gh auth login --git-protocol ssh --web
 ```
+
+4. Push to GitHub:
+
+```bash
+cd /home/saalim/Documents/careermbbs-abroad
+./backup-to-github.sh
+```
+
+Your backup will live at: **https://github.com/saalimatcachetech/careermbbsabroad**
 
 ## Contact on site
 
