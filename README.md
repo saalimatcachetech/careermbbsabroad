@@ -1,13 +1,34 @@
-# Career MBBS Abroad — Website
+# Career MBBS Abroad — Website Backup
 
-Static website for Career MBBS Abroad consultancy.
+Static website for [Career MBBS Abroad](https://careermbbsabroad.netlify.app) — MBBS abroad consultancy for Indian students.
 
-## Live deploy
+## Live site
 
-Site files: `index.html`, `styles.css`, `script.js`
+**Production (Netlify):** https://careermbbsabroad.netlify.app
 
-## Custom domain
+## Files
 
-To use `careermbbsabroad.com`, point your domain DNS to Netlify:
-- A record → `75.2.60.5`
-- Or CNAME → your-site.netlify.app
+| File | Purpose |
+|------|---------|
+| `index.html` | Page structure |
+| `styles.css` | All styling |
+| `script.js` | Interactivity & dynamic content |
+
+## Deploy to Netlify (primary hosting)
+
+```bash
+npx netlify-cli deploy --prod --dir .
+```
+
+Or run: `./deploy.sh`
+
+## Restore from backup
+
+1. Clone this repo
+2. Deploy to Netlify with the command above
+
+## Contact on site
+
+- Phone: +91 92208 76980 / +91 92208 77420
+- YouTube: [@Careermbbsabroad](https://www.youtube.com/@Careermbbsabroad-t5g/shorts)
+- Instagram: [@careermbbsabroad](https://www.instagram.com/careermbbsabroad/)

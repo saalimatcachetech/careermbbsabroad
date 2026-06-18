@@ -1,0 +1,17 @@
+# Dependencies
+node_modules/
+
+# OS
+.DS_Store
+Thumbs.db
+
+# Netlify local state (linked site config — not needed in backup)
+.netlify/
+
+# Editor
+.vscode/
+.idea/
+
+# Env / secrets
+.env
+.env.*
