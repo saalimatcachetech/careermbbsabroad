@@ -22,10 +22,23 @@ npx netlify-cli deploy --prod --dir .
 
 Or run: `./deploy.sh`
 
-## Restore from backup
+## GitHub backup
 
-1. Clone this repo
-2. Deploy to Netlify with the command above
+Primary hosting is Netlify. Source code is backed up to GitHub:
+
+**https://github.com/saalimatcachetech/careermbbsabroad**
+
+### Push updates to GitHub
+
+```bash
+./backup-to-github.sh
+```
+
+First time only — authorize GitHub CLI:
+
+```bash
+gh auth login --git-protocol ssh --web
+```
 
 ## Contact on site
 
