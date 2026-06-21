@@ -3,12 +3,12 @@
 
   /* ---- Data ---- */
   var countries = [
-    { flag: '🇷🇺', name: 'Russia',      desc: 'Top-ranked universities, low cost of living, decades of Indian student success.', fee: 'From ₹3.5 Lakh/year' },
-    { flag: '🇰🇿', name: 'Kazakhstan',  desc: 'Modern campuses, FMGE-friendly curriculum, and proximity to India.',              fee: 'From ₹3 Lakh/year' },
-    { flag: '🇬🇪', name: 'Georgia',     desc: 'European-standard education with English instruction and safe environment.',     fee: 'From ₹4 Lakh/year' },
-    { flag: '🇵🇭', name: 'Philippines', desc: 'US-style medical curriculum, English-speaking, strong clinical exposure.',       fee: 'From ₹3.5 Lakh/year' },
-    { flag: '🇺🇿', name: 'Uzbekistan',  desc: 'Growing hub for Indian students with affordable fees and quality infrastructure.', fee: 'From ₹2.8 Lakh/year' },
-    { flag: '🇰🇬', name: 'Kyrgyzstan',  desc: 'Budget-friendly option with recognized degrees and simplified admission.',       fee: 'From ₹2.5 Lakh/year' }
+    { flag: '🇷🇺', name: 'Russia',      slug: 'mbbs-in-russia.html',      desc: 'Top-ranked universities, low cost of living, decades of Indian student success.', fee: 'From ₹3.5 Lakh/year' },
+    { flag: '🇰🇿', name: 'Kazakhstan',  slug: 'mbbs-in-kazakhstan.html',  desc: 'Modern campuses, FMGE-friendly curriculum, and proximity to India.',              fee: 'From ₹3 Lakh/year' },
+    { flag: '🇬🇪', name: 'Georgia',     slug: 'mbbs-in-georgia.html',     desc: 'European-standard education with English instruction and safe environment.',     fee: 'From ₹4 Lakh/year' },
+    { flag: '🇵🇭', name: 'Philippines', slug: 'mbbs-in-philippines.html', desc: 'US-style medical curriculum, English-speaking, strong clinical exposure.',       fee: 'From ₹3.5 Lakh/year' },
+    { flag: '🇺🇿', name: 'Uzbekistan',  slug: 'mbbs-in-uzbekistan.html',  desc: 'Growing hub for Indian students with affordable fees and quality infrastructure.', fee: 'From ₹2.8 Lakh/year' },
+    { flag: '🇰🇬', name: 'Kyrgyzstan',  slug: 'mbbs-in-kyrgyzstan.html',  desc: 'Budget-friendly option with recognized degrees and simplified admission.',       fee: 'From ₹2.5 Lakh/year' }
   ];
 
   var services = [
@@ -113,12 +113,12 @@
     var grid = document.getElementById('countryGrid');
     if (!grid) return;
     grid.innerHTML = countries.map(function (c) {
-      return '<article class="country-card reveal">' +
+      return '<a href="' + c.slug + '" class="country-card reveal">' +
         '<div class="flag">' + c.flag + '</div>' +
-        '<h3>' + c.name + '</h3>' +
+        '<h3>MBBS in ' + c.name + '</h3>' +
         '<p>' + c.desc + '</p>' +
         '<span class="fee">' + c.fee + '</span>' +
-      '</article>';
+      '</a>';
     }).join('');
   }
 

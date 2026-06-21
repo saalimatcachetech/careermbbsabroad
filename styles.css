@@ -550,6 +550,7 @@ ul { list-style: none; }
 }
 
 .country-card {
+  display: block;
   background: var(--white);
   border: 1px solid var(--gray-100);
   border-radius: var(--radius);
@@ -970,6 +971,120 @@ ul { list-style: none; }
 .lightbox-prev { left: 1.25rem; top: 50%; transform: translateY(-50%); }
 .lightbox-next { right: 1.25rem; top: 50%; transform: translateY(-50%); }
 
+/* ===== FAQ ===== */
+.faq-list {
+  max-width: 760px;
+  margin: 0 auto;
+  display: grid;
+  gap: 0.85rem;
+}
+
+.faq-item {
+  background: var(--white);
+  border: 1px solid var(--gray-100);
+  border-radius: var(--radius);
+  box-shadow: var(--shadow);
+  overflow: hidden;
+}
+
+.faq-item summary {
+  cursor: pointer;
+  font-weight: 700;
+  color: var(--blue-900);
+  padding: 1.1rem 1.25rem;
+  list-style: none;
+}
+
+.faq-item summary::-webkit-details-marker { display: none; }
+
+.faq-item summary::after {
+  content: "+";
+  float: right;
+  color: var(--teal);
+  font-size: 1.2rem;
+  line-height: 1;
+}
+
+.faq-item[open] summary::after { content: "−"; }
+
+.faq-item p {
+  padding: 0 1.25rem 1.15rem;
+  color: var(--gray-600);
+}
+
+/* ===== SEO Country Pages ===== */
+.seo-page {
+  padding: 6rem 0 4rem;
+}
+
+.breadcrumb {
+  font-size: 0.9rem;
+  color: var(--gray-600);
+  margin-bottom: 1.25rem;
+}
+
+.breadcrumb a {
+  color: var(--teal-dk);
+  text-decoration: underline;
+}
+
+.seo-page h1 {
+  font-size: clamp(1.6rem, 4vw, 2.25rem);
+  font-weight: 800;
+  color: var(--blue-900);
+  line-height: 1.25;
+  margin-bottom: 1rem;
+}
+
+.seo-lead {
+  font-size: 1.1rem;
+  color: var(--gray-600);
+  max-width: 720px;
+  margin-bottom: 2rem;
+}
+
+.seo-content h2 {
+  font-size: 1.25rem;
+  font-weight: 700;
+  color: var(--blue-900);
+  margin: 1.75rem 0 0.75rem;
+}
+
+.seo-content p {
+  color: var(--gray-600);
+  margin-bottom: 1rem;
+  max-width: 720px;
+}
+
+.seo-content .ticks {
+  margin: 1rem 0 1.5rem;
+  max-width: 720px;
+}
+
+.seo-cta {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.75rem;
+  margin: 2rem 0;
+}
+
+.seo-related {
+  margin-top: 2rem;
+  padding-top: 1.5rem;
+  border-top: 1px solid var(--gray-100);
+}
+
+.seo-related h3 {
+  font-size: 1rem;
+  font-weight: 700;
+  margin-bottom: 0.5rem;
+}
+
+.seo-related a {
+  color: var(--teal-dk);
+  text-decoration: underline;
+}
+
 /* ===== CTA Band ===== */
 .cta-band {
   background: var(--blue-900);
@@ -1156,7 +1271,7 @@ ul { list-style: none; }
 
 .footer-inner {
   display: grid;
-  grid-template-columns: 2fr 1fr 1fr;
+  grid-template-columns: 2fr 1fr 1fr 1fr;
   gap: 2rem;
   padding-bottom: 2rem;
 }
