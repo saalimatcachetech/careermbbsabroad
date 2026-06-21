@@ -28,6 +28,86 @@
     { title: 'Fly & Begin MBBS',        desc: 'Travel arrangements, hostel setup, and orientation at your university.' }
   ];
 
+  var galleryFilters = [
+    { id: 'all', label: 'All Photos' },
+    { id: 'departure', label: 'Airport Send-off' },
+    { id: 'counseling', label: 'Counseling' },
+    { id: 'campus', label: 'Campus Life' },
+    { id: 'clinical', label: 'Clinical Training' },
+    { id: 'life', label: 'Student Life' }
+  ];
+
+  var galleryItems = [
+    { src: 'images/gallery/gallery-07.png', caption: 'One-on-one counseling with Dr. Noman — passport and visa guidance', category: 'counseling' },
+    { src: 'images/gallery/gallery-09.png', caption: 'Dr. Noman with students and families at the airport before departure', category: 'departure', wide: true },
+    { src: 'images/gallery/gallery-08.png', caption: 'Students ready to fly — luggage loaded and dreams set on MBBS abroad', category: 'departure' },
+    { src: 'images/gallery/gallery-10.png', caption: 'Our students at university campus in Russia in white medical coats', category: 'campus' },
+    { src: 'images/gallery/gallery-05.png', caption: 'Hands-on anatomy lab session at an international medical university', category: 'clinical' },
+    { src: 'images/gallery/gallery-06.png', caption: 'Anatomy practical training with specimens and medical equipment', category: 'clinical' },
+    { src: 'images/gallery/gallery-12.png', caption: 'Dr. Noman teaching with anatomical models at the university', category: 'clinical' },
+    { src: 'images/gallery/gallery-04.png', caption: 'Orientation session for Indian students at a top medical university abroad', category: 'campus' },
+    { src: 'images/gallery/gallery-02.png', caption: 'Student batch arriving at international airport — customs zone', category: 'departure', wide: true },
+    { src: 'images/gallery/gallery-03.png', caption: 'Group send-off at boarding gate — wishing our students success', category: 'departure' },
+    { src: 'images/gallery/gallery-01.png', caption: 'Students and families at the airport before flying for MBBS abroad', category: 'departure' },
+    { src: 'images/gallery/gallery-11.png', caption: 'Another successful batch departing for their medical journey', category: 'departure' },
+    { src: 'images/gallery/gallery-14.png', caption: 'Dr. Noman personally accompanying students at the airport', category: 'departure' },
+    { src: 'images/gallery/gallery-13.png', caption: 'Student life abroad — sharing meals and building community in the hostel', category: 'life' }
+  ];
+
+  var videos = [
+    {
+      id: 'TR7Owu2SYwE',
+      title: 'MBBS Abroad Guidance',
+      desc: 'Expert advice on choosing the right country and university for your medical career.',
+      thumb: 'images/gallery/gallery-07.png',
+      featured: true
+    },
+    {
+      id: 'bojgS4I-Mkw',
+      title: 'Student Departure Highlights',
+      desc: 'Watch our students prepare for their journey to top medical universities.',
+      thumb: 'images/gallery/gallery-09.png'
+    },
+    {
+      id: '4Li9AQo2g_M',
+      title: 'Life as an MBBS Student Abroad',
+      desc: 'Campus tours, hostel life, and what to expect when you study medicine overseas.',
+      thumb: 'images/gallery/gallery-10.png'
+    },
+    {
+      id: 'lYiMY57IJTM',
+      title: 'University & Admission Process',
+      desc: 'Step-by-step walkthrough of admissions, documents, and visa processing.',
+      thumb: 'images/gallery/gallery-04.png'
+    },
+    {
+      id: 'H5ASDoKdHtg',
+      title: 'Clinical Training Abroad',
+      desc: 'See how our students gain hands-on medical experience at international universities.',
+      thumb: 'images/gallery/gallery-05.png'
+    },
+    {
+      id: 'n4zUNexKYCU',
+      title: 'Why Choose Career MBBS Abroad',
+      desc: 'Transparent counseling, verified universities, and end-to-end support you can trust.',
+      thumb: 'images/gallery/gallery-08.png'
+    }
+  ];
+
+  var activeGalleryFilter = 'all';
+  var lightboxIndex = 0;
+  var filteredGallery = galleryItems.slice();
+
+  var playIcon = '<svg viewBox="0 0 24 24" fill="currentColor"><path d="M8 5v14l11-7z"/></svg>';
+
+  var categoryLabels = {
+    departure: 'Departure',
+    counseling: 'Counseling',
+    campus: 'Campus',
+    clinical: 'Clinical',
+    life: 'Student Life'
+  };
+
   /* ---- Render dynamic sections ---- */
   function renderCountries() {
     var grid = document.getElementById('countryGrid');
@@ -60,6 +140,173 @@
     ol.innerHTML = steps.map(function (s) {
       return '<li class="reveal"><strong>' + s.title + '</strong><p>' + s.desc + '</p></li>';
     }).join('');
+  }
+
+  function getFilteredGallery() {
+    if (activeGalleryFilter === 'all') return galleryItems.slice();
+    return galleryItems.filter(function (item) { return item.category === activeGalleryFilter; });
+  }
+
+  function renderGalleryFilters() {
+    var el = document.getElementById('galleryFilters');
+    if (!el) return;
+    el.innerHTML = galleryFilters.map(function (f) {
+      return '<button type="button" class="gallery-filter' + (f.id === activeGalleryFilter ? ' active' : '') +
+        '" data-filter="' + f.id + '" role="tab" aria-selected="' + (f.id === activeGalleryFilter) + '">' +
+        f.label + '</button>';
+    }).join('');
+  }
+
+  function renderGallery() {
+    var grid = document.getElementById('galleryGrid');
+    if (!grid) return;
+    filteredGallery = getFilteredGallery();
+    grid.innerHTML = filteredGallery.map(function (item, i) {
+      var cls = 'gallery-item reveal' + (item.wide ? ' wide' : '');
+      return '<button type="button" class="' + cls + '" data-index="' + i + '" aria-label="' + item.caption + '">' +
+        '<img src="' + item.src + '" alt="' + item.caption + '" loading="lazy">' +
+        '<span class="gallery-item-tag">' + (categoryLabels[item.category] || item.category) + '</span>' +
+        '<span class="gallery-item-overlay"><span>' + item.caption + '</span></span>' +
+      '</button>';
+    }).join('');
+    initReveal();
+  }
+
+  function renderVideoFeature(video) {
+    var el = document.getElementById('videoFeature');
+    if (!el || !video) return;
+    el.innerHTML =
+      '<div class="video-feature-inner">' +
+        '<div class="video-feature-player">' +
+          '<iframe src="https://www.youtube-nocookie.com/embed/' + video.id + '?rel=0" ' +
+            'title="' + video.title + '" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen loading="lazy"></iframe>' +
+        '</div>' +
+        '<div class="video-feature-info">' +
+          '<span class="tag">Featured Video</span>' +
+          '<h3>' + video.title + '</h3>' +
+          '<p>' + video.desc + '</p>' +
+        '</div>' +
+      '</div>';
+  }
+
+  function renderVideos() {
+    var grid = document.getElementById('videoGrid');
+    if (!grid) return;
+    var featured = videos.find(function (v) { return v.featured; }) || videos[0];
+    var rest = videos.filter(function (v) { return v.id !== featured.id; });
+    renderVideoFeature(featured);
+    grid.innerHTML = rest.map(function (v) {
+      return '<article class="video-card reveal" data-video-id="' + v.id + '" tabindex="0" role="button" aria-label="Play ' + v.title + '">' +
+        '<div class="video-card-thumb">' +
+          '<img src="' + v.thumb + '" alt="' + v.title + '" loading="lazy">' +
+          '<span class="video-card-play">' + playIcon + '</span>' +
+        '</div>' +
+        '<div class="video-card-body">' +
+          '<h4>' + v.title + '</h4>' +
+          '<p>' + v.desc + '</p>' +
+        '</div>' +
+      '</article>';
+    }).join('');
+  }
+
+  function openLightbox(index) {
+    var box = document.getElementById('lightbox');
+    var img = document.getElementById('lightboxImg');
+    var cap = document.getElementById('lightboxCaption');
+    if (!box || !img || !filteredGallery[index]) return;
+    lightboxIndex = index;
+    img.src = filteredGallery[index].src;
+    img.alt = filteredGallery[index].caption;
+    cap.textContent = filteredGallery[index].caption;
+    box.hidden = false;
+    box.setAttribute('aria-hidden', 'false');
+    document.body.style.overflow = 'hidden';
+  }
+
+  function closeLightbox() {
+    var box = document.getElementById('lightbox');
+    if (!box) return;
+    box.hidden = true;
+    box.setAttribute('aria-hidden', 'true');
+    document.body.style.overflow = '';
+  }
+
+  function stepLightbox(dir) {
+    if (!filteredGallery.length) return;
+    lightboxIndex = (lightboxIndex + dir + filteredGallery.length) % filteredGallery.length;
+    openLightbox(lightboxIndex);
+  }
+
+  function playVideo(id) {
+    var video = videos.find(function (v) { return v.id === id; });
+    if (!video) return;
+    renderVideoFeature(video);
+    var section = document.getElementById('videos');
+    if (section) section.scrollIntoView({ behavior: 'smooth', block: 'start' });
+  }
+
+  function initGallery() {
+    renderGalleryFilters();
+    renderGallery();
+
+    var filters = document.getElementById('galleryFilters');
+    if (filters) {
+      filters.addEventListener('click', function (e) {
+        var btn = e.target.closest('.gallery-filter');
+        if (!btn) return;
+        activeGalleryFilter = btn.getAttribute('data-filter');
+        renderGalleryFilters();
+        renderGallery();
+      });
+    }
+
+    var grid = document.getElementById('galleryGrid');
+    if (grid) {
+      grid.addEventListener('click', function (e) {
+        var item = e.target.closest('.gallery-item');
+        if (!item) return;
+        openLightbox(parseInt(item.getAttribute('data-index'), 10));
+      });
+    }
+
+    var closeBtn = document.getElementById('lightboxClose');
+    var prevBtn = document.getElementById('lightboxPrev');
+    var nextBtn = document.getElementById('lightboxNext');
+    var box = document.getElementById('lightbox');
+
+    if (closeBtn) closeBtn.addEventListener('click', closeLightbox);
+    if (prevBtn) prevBtn.addEventListener('click', function () { stepLightbox(-1); });
+    if (nextBtn) nextBtn.addEventListener('click', function () { stepLightbox(1); });
+    if (box) {
+      box.addEventListener('click', function (e) {
+        if (e.target === box) closeLightbox();
+      });
+    }
+
+    document.addEventListener('keydown', function (e) {
+      if (document.getElementById('lightbox').hidden) return;
+      if (e.key === 'Escape') closeLightbox();
+      if (e.key === 'ArrowLeft') stepLightbox(-1);
+      if (e.key === 'ArrowRight') stepLightbox(1);
+    });
+  }
+
+  function initVideos() {
+    renderVideos();
+    var grid = document.getElementById('videoGrid');
+    if (!grid) return;
+    grid.addEventListener('click', function (e) {
+      var card = e.target.closest('.video-card');
+      if (!card) return;
+      playVideo(card.getAttribute('data-video-id'));
+    });
+    grid.addEventListener('keydown', function (e) {
+      if (e.key !== 'Enter' && e.key !== ' ') return;
+      var card = e.target.closest('.video-card');
+      if (!card) return;
+      e.preventDefault();
+      playVideo(card.getAttribute('data-video-id'));
+    });
   }
 
   /* ---- Mobile menu ---- */
@@ -111,45 +358,95 @@
   }
 
   /* ---- Form handling ---- */
+  function normalizePhone(raw) {
+    var digits = raw.replace(/\D/g, '');
+    if (digits.length === 12 && digits.indexOf('91') === 0) digits = digits.slice(2);
+    if (digits.length === 11 && digits.charAt(0) === '0') digits = digits.slice(1);
+    return digits;
+  }
+
+  function getFormData(form) {
+    return {
+      name: form.querySelector('[name="name"]').value.trim(),
+      phone: normalizePhone(form.querySelector('[name="phone"]').value.trim()),
+      email: form.querySelector('[name="email"]').value.trim(),
+      neet: form.querySelector('[name="neet"]').value.trim(),
+      country: form.querySelector('[name="country"]').value,
+      message: form.querySelector('[name="message"]').value.trim()
+    };
+  }
+
+  function sendInquiry(data) {
+    return fetch('/.netlify/functions/submit-inquiry', {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify(data)
+    }).then(function (res) { return res.json(); });
+  }
+
+  function sendNetlifyForm(form) {
+    return fetch('/', {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/x-www-form-urlencoded' },
+      body: new URLSearchParams(new FormData(form)).toString()
+    });
+  }
+
   function initForm() {
     var form = document.getElementById('inquiryForm');
     var success = document.getElementById('formSuccess');
+    var error = document.getElementById('formError');
+    var submitBtn = document.getElementById('submitBtn');
     if (!form) return;
 
     form.addEventListener('submit', function (e) {
       e.preventDefault();
-      var phone = form.querySelector('[name="phone"]');
-      var name  = form.querySelector('[name="name"]');
+      var phoneEl = form.querySelector('[name="phone"]');
+      var nameEl  = form.querySelector('[name="name"]');
 
-      phone.classList.remove('error');
-      name.classList.remove('error');
+      phoneEl.classList.remove('error');
+      nameEl.classList.remove('error');
+      if (success) success.hidden = true;
+      if (error) error.hidden = true;
 
-      if (!name.value.trim()) { name.classList.add('error'); name.focus(); return; }
-      if (!/^\d{10}$/.test(phone.value.replace(/\D/g, ''))) {
-        phone.classList.add('error');
-        phone.focus();
+      if (!nameEl.value.trim()) {
+        nameEl.classList.add('error');
+        nameEl.focus();
         return;
       }
 
-      /* Build WhatsApp message with form data */
-      var msg = 'Hi Career MBBS Abroad,%0A%0A';
-      msg += 'Name: ' + encodeURIComponent(name.value.trim()) + '%0A';
-      msg += 'Phone: ' + encodeURIComponent(phone.value.trim()) + '%0A';
-      var email = form.querySelector('[name="email"]').value;
-      if (email) msg += 'Email: ' + encodeURIComponent(email) + '%0A';
-      var neet = form.querySelector('[name="neet"]').value;
-      if (neet) msg += 'NEET Score: ' + encodeURIComponent(neet) + '%0A';
-      var country = form.querySelector('[name="country"]').value;
-      if (country) msg += 'Country: ' + encodeURIComponent(country) + '%0A';
-      var message = form.querySelector('[name="message"]').value;
-      if (message) msg += 'Message: ' + encodeURIComponent(message) + '%0A';
+      var phone = normalizePhone(phoneEl.value.trim());
+      if (phone.length !== 10) {
+        phoneEl.classList.add('error');
+        phoneEl.focus();
+        return;
+      }
+      phoneEl.value = phone;
 
-      /* Open WhatsApp with pre-filled message (optional — also show success) */
-      window.open('https://wa.me/919220876980?text=' + msg, '_blank');
+      var data = getFormData(form);
+      var originalText = submitBtn ? submitBtn.textContent : '';
+      if (submitBtn) {
+        submitBtn.disabled = true;
+        submitBtn.textContent = 'Sending…';
+      }
 
-      success.hidden = false;
-      form.reset();
-      success.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
+      Promise.all([
+        sendInquiry(data),
+        sendNetlifyForm(form)
+      ]).then(function () {
+        if (success) {
+          success.hidden = false;
+          success.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
+        }
+        form.reset();
+      }).catch(function () {
+        if (error) error.hidden = false;
+      }).finally(function () {
+        if (submitBtn) {
+          submitBtn.disabled = false;
+          submitBtn.textContent = originalText;
+        }
+      });
     });
   }
 
@@ -179,6 +476,8 @@
     renderCountries();
     renderServices();
     renderSteps();
+    initGallery();
+    initVideos();
     initMenu();
     initHeader();
     initReveal();

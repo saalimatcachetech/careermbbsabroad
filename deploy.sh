@@ -17,7 +17,7 @@ if command -v npx >/dev/null 2>&1; then
   npx netlify-cli deploy --prod --dir .
   echo ""
   echo "Done! Your site URL will appear above."
-  echo "To add careermbbsabroad.com: Netlify Dashboard → Domain Settings → Add custom domain"
+  echo "Custom domain: careermbbsabroad.com"
   exit 0
 fi
 

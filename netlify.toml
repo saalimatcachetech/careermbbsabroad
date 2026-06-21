@@ -1,3 +1,19 @@
 [build]
   publish = "."
-  command = "echo 'Static site — no build needed'"
+  functions = "netlify/functions"
+
+[build.environment]
+  NODE_VERSION = "20"
+
+# Redirect www and legacy Netlify URL to primary domain
+[[redirects]]
+  from = "https://www.careermbbsabroad.com/*"
+  to = "https://careermbbsabroad.com/:splat"
+  status = 301
+  force = true
+
+[[redirects]]
+  from = "https://careermbbsabroad.netlify.app/*"
+  to = "https://careermbbsabroad.com/:splat"
+  status = 301
+  force = true
